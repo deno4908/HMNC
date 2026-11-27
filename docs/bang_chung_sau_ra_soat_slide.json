@@ -1,0 +1,11 @@
+{
+  "reviewed_sources": 7,
+  "pages": 430,
+  "frozen_assets": {
+    "frozen_state": "073630c62ea9586ac79924167ff3ae3400a8936cb040a52c678c8eeabff698e5",
+    "choices": "f322bf458374745226e12d4dd182483cbeb37d47c3b09ef321e5acd20291c256",
+    "predictions": "3c2bead87ae3710ebd04a6b4c6af1ad342232d0e0e054d7a9809b626178d3be2",
+    "source": "9aa6977f6ee9810e371e76f49ffbe54b9d412a34c96667ff2707ea0b5a2da7d0"
+  },
+  "new_evidence_scope": "Training-only lecture diagnostics, existing histories and explicitly labelled mathematical illustration; no test-based model selection"
+}

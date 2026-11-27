@@ -1,0 +1,22 @@
+﻿slide,trang,yeu_cau_ghi_chu,xu_ly_sau_ra_soat,vi_tri_bao_cao,tep_bang_chung,tep_da_co
+GD-TH,"28–30,54",Ba đường loss và bảng tốc độ/nhiễu,Bổ sung bảng đủ cột từ lịch sử đã lưu,4.1; notebook 2.1,tables/Bang_4_8_speed_noise.csv,True
+GD-TH,32–34,Quỹ đạo momentum và ảnh hưởng hệ số quán tính,"Bổ sung minh họa toán học, không gán là kết quả ULB",4.6; notebook 2.3,figures/Hinh_4_5_momentum_contours.png,True
+GD-TH,"44–47,58,60","Notebook, so sánh công bằng và phân tích lỗi",Đã có; bổ sung đối chiếu nguồn,4.1–4.3; 5.2; Phụ lục D,development_issue_log.json,True
+GD-LT,50,"Bài tập quỹ đạo trên f=0,1x²+2y²",Dùng đúng hàm để giải thích độ cong và momentum,4.6,tables/Bang_4_9_momentum_math.csv,True
+GD-TH,36–39,"Adagrad, RMSprop, Adam của bài thực hành riêng",Không thêm vào chuyên đề: PDF chỉ bắt buộc GD/SGD/mini-batch/momentum; tránh mở rộng không cần thiết,Phạm vi rà soát,Không áp dụng,Không áp dụng
+PLA-1,"18,20–21","Nhãn, vị trí bias, điều kiện tách chặt",Bổ sung bảng đổi quy ước; PDF dùng +1=gian lận,2.3; notebook 3,slide_review_notes.json,True
+PLA-1,40–46,J_P=0 tại w=b=0 dù tất cả mẫu nằm trên biên,Bổ sung phép kiểm tra tại tham số 0 và phân biệt loss/số lỗi,2.3; notebook 3,tables/Bang_4_10_perceptron_zero_boundary.csv,True
+PLA-2,18–20,Giả thiết và cận hội tụ Novikoff,Bổ sung lý thuyết có điều kiện; không áp cận cho toàn train không khả tách,4.4,slide_review_notes.json,True
+PLA-2,"25,28","Pocket, thứ tự mẫu, eta=1;0,1;0,01",Đưa đủ 10 lần chạy và kiểm tra ba eta vào phụ lục,Phụ lục E.2; notebook 3,tables/Bang_4_11_pla_three_eta.csv,True
+PLA-2,28,20 seed trên dữ liệu xuất tuyến của bài tập riêng,Chuyên đề giữ 5 seed đúng PDF; không thay dữ liệu bằng ví dụ xuất tuyến,Phụ lục E.2,tables/Bang_4_3_pla_repeats.csv,True
+MLP-1,"41,58","Kiến trúc, kích hoạt, loss và tổng số tham số",Đưa công thức số tham số và kiến trúc được chọn vào báo cáo,5.1,tables/Bang_5_9_weight_shapes.csv,True
+MLP-1,43–47,"Đối xứng, phương sai Xavier/He, bias=0 và seed",Bổ sung công thức khởi tạo và toàn bộ cấu hình đã thử,"5.1,5.3; notebook 5",tables/Bang_5_1_mlp_ablation.csv,True
+MLP-2,"23,40(a)",Sai số từng khối tham số và lỗi bỏ phi prime,Đưa toàn bộ bảng kiểm tra hai kiến trúc vào phụ lục,Phụ lục E.1; 5.2,tables/Bang_5_2_gradient_checks.csv,True
+MLP-2,"25,40(d)",Gradient qua 10 tầng sigmoid/Xavier và ReLU/He,Đã có phép đo và hình từ train,5.3,figures/Hinh_5_4_vanishing_gradient.png,True
+MLP-2,"29,33–37","Loss, optimizer, L2 và chẩn đoán quá khớp",Đưa đủ ablation; ghi rõ checkpoint theo AP validation thay vì loss trong ví dụ,"5.1,5.4",tables/Bang_5_10_all_ablation_histories.csv,True
+MLP-2,36,Dropout là một lựa chọn chống quá khớp,Không thêm: chuyên đề đã có L2/dừng sớm và PDF chỉ khuyến khích dropout,Phạm vi rà soát,Không áp dụng,Không áp dụng
+MLP-2,"63,68","Ma trận nhầm lẫn, loại sai nguy hiểm và phản biện accuracy","Đã áp dụng vào gian lận bằng FP/FN, AP, Amount và chi phí",6.2–6.6; Phụ lục D.3,tables/Bang_6_10_error_audit.csv,True
+FT,"11,15–18",Sáu tiêu chí đặc trưng tốt và dư thừa,Bổ sung bảng tiêu chí gắn với 6 biến mới; không bỏ biến chỉ vì tương quan cao,Phụ lục E.3; 3.2,tables/Bang_3_10_feature_quality.csv,True
+FT,"27,30–31,68",Mô hình chung và fit thống kê trên train,Bổ sung ký hiệu đối tượng→phi→h→quyết định; giữ chia theo Time của đề,1.1; notebook 1,slide_review_notes.json,True
+FT,"43–44,49–52,65–66","Target encoding, RFM, WoE/IV và đặc trưng tín hiệu","ULB thiếu CustomerID/cửa hàng/tín hiệu; dùng 6 biến phù hợp PDF, không thêm các phép không có đầu vào",3.2; Phụ lục E.3,tables/Bang_3_3_new_features.csv,True
+FT,"4,69–70",Phần giảm chiều 4.4–4.5 học ở buổi sau,"PCA/LDA vẫn giữ vì PDF bắt buộc; ghi nguồn từ đề, không nhận là đã có trong 7 slide",3.3–3.5,feature_checks.json,True

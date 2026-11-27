@@ -1,0 +1,10 @@
+﻿pham_vi,noi_dung,nguon,cach_trinh_bay
+Chương 1,"Logistic; GD, SGD, mini-batch, momentum; z-score; kiểm tra gradient",Slide GD-LT/GD-TH; đề B2–B3,"Nội dung slide, áp dụng cho Đề 1"
+Chương 2,"PLA, Pocket, nhãn ±1, lỗi theo epoch, ảnh hưởng seed và eta",Slide PLA-1/PLA-2; đề B4,"Nội dung slide, áp dụng cho Đề 1"
+Chương 3,MLP; sigmoid/ReLU; BP1–BP4; Xavier/He; L2; dừng sớm,Slide MLP-1/MLP-2; đề B5,"Nội dung slide, áp dụng cho Đề 1"
+Chương 4,"Fisher, tương quan, log1p, chu kỳ sin/cos, đặc trưng thời gian",Slide FT 4.1–4.3; đề B6,"Nội dung slide, áp dụng cho Đề 1"
+Kiểm chứng,"Lỗi BP2 có kiểm soát, gradient biến mất, cấu hình chưa đạt",MLP-2 tr. 40; GD-TH tr. 45–47,Bài thực hành trong slide
+B4.2,Kiểm tra khả tách bằng scipy.optimize.linprog,"Đề tr. 6, B4.2",Yêu cầu đề; chỉ giải thích ràng buộc và trạng thái nghiệm
+B6,Mahalanobis; PCA; Fisher LDA; chọn biến bằng L1,"Đề tr. 7–8, 11",Theo đề; bộ slide FT được cung cấp chưa có 4.4–4.5
+R1–R3,AP/ROC; ngưỡng theo chi phí; lấy mẫu ngẫu nhiên; hiệu chỉnh; Brier,Đề tr. 11–12; bài [4],Theo yêu cầu riêng Đề 1
+R4/B9,PCA T²/SPE; thiếu nhãn; bootstrap CI và ΔAP,"Đề tr. 9, 12",Theo yêu cầu riêng và đánh giá của đề

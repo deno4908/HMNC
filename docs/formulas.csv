@@ -1,0 +1,31 @@
+﻿so_cong_thuc,noi_dung,cong_thuc_va_quy_uoc,nguon,ham_ma_nguon
+(2.1),Sigmoid,z_i = x_i^T w + b; p_i = 1/(1+exp(−z_i)),GD-TH:40-43; MLP-2:10,src.optim_linear.logistic_loss_grad
+(2.2),Weighted BCE + L2,J = −(1/n) Σ a_i[y_i ln p_i +(1−y_i)ln(1−p_i)] +(λ/2)||w||²; a_i=n/(2n_{y_i}),Đề B3; MLP-2:35,src.optim_linear.logistic_loss_grad
+(2.3),Suy dẫn gradient BCE,∂ell/∂p = −a[y/p−(1−y)/(1−p)]; ∂p/∂z=p(1−p); ∂ell/∂z=a(p−y),MLP-2:10-11; mở rộng trọng số theo đề,src.optim_linear.logistic_loss_grad
+(2.4),Gradient logistic,∇w J = X^T[a⊙(p−y)]/n + λw; ∂J/∂b = Σa_i(p_i−y_i)/n,GD-TH:41; đề B3,src.optim_linear.logistic_loss_grad
+(2.5),GD/SGD/mini-batch,θ ← θ−ηg; g là gradient toàn train / một mẫu / trung bình mini-batch,"GD-LT:23,40-41; GD-TH:29",src.optim_linear.LogisticGD.fit
+(2.6),Momentum và đổi quy ước,Mã: v←μv+g; θ←θ−ηv. Slide: u←μu+ηg; θ←θ−u. Tương đương khi η cố định và u=ηv.,GD-LT:33; GD-TH:33,src.optim_linear.LogisticGD.fit; src.mlp.MLP.fit
+(2.7),PLA và mất mát,g=x_tilde^T w_tilde; sai khi yg≤0; w_tilde←w_tilde+ηy x_tilde; J_P=Σ_{yg≤0}(−yg),PLA-1:42-47; PLA-2:8,src.perceptron.Perceptron.fit
+(2.8),Sigmoid/ReLU/tanh và đạo hàm,σ′=σ(1−σ); ReLU′=1[z>0] ở z≠0; tanh′=1−tanh²(z),MLP-1:11-14,src.mlp.MLP._activate; MLP._derivative
+(2.9),Forward và quy ước W,Slide: Z=A W_slide^T+b; mã: Z=A W_code+b; W_code=W_slide^T,"MLP-1:27,29",src.mlp.MLP.forward
+(2.10),BP1 có trọng số,Δ^(L) = a⊙(P−Y)/m; a broadcast theo hàng; m là số mẫu mini-batch,"MLP-2:13,17; đề B5",src.mlp.MLP.loss_grad
+(2.11),BP2 theo quy ước mã,Δ^(l−1)=(Δ^(l) W_code^(l)^T)⊙φ′(Z^(l−1)),MLP-2:13-17,src.mlp.MLP.loss_grad
+(2.12),BP3/BP4 và L2,∇W_code^(l)J=A^(l−1)^T Δ^(l)+λW_code^(l); ∇b^(l)J=Σ_hàng Δ^(l),"MLP-2:15,17,35",src.mlp.MLP.loss_grad
+(2.13),Sai phân hữu hạn,"g_num,k=[J(θ+εe_k)−J(θ−εe_k)]/(2ε); ε=10⁻⁵; err=||g_num−g||/(||g_num||+||g||)≤10⁻⁶",GD-LT:30; MLP-2:23; đề B3.4/B5.2,src.optim_linear.gradient_check; src.mlp.MLP.gradient_check
+(3.1),Z-score,"z_j=(x_j−μ_train,j)/σ_train,j; σ chia n; cột hằng có scale=1","FT:18,30,39",src.features.ZScore
+(3.2),Fisher,F_j=(μ_1j−μ_0j)²/(σ_1j²+σ_0j²); phương sai trong lớp chia n,"FT:12,18",src.features.fisher_scores
+(3.3),Đặc trưng thời gian/log,logAmount=ln(1+Amount); sinDay=sin(2π(Time mod 86400)/86400); cosDay=cos(...),"FT:40,47",src.features.FeatureBuilder
+(3.4),Khoảng cách và mật độ,d_M=√[(V−μ_0)^T(Σ_0+εI)^−1(V−μ_0)]; density(t)=#{t−300<t_j<t}/300,Đề trang 11; FT:48-49,src.features.FeatureBuilder; causal_density
+(3.5),PCA,C=(X−mean)^T(X−mean)/(n−1); Cv_j=λ_jv_j; Z=(X−mean)V_k; EVR_j=λ_j/Σλ,Đề B6.3/B7.3; FT:4 chỉ dẫn đọc,src.features.PCA
+(3.6),Fisher LDA,S_W=Σ_cΣ_{i∈c}(x_i−m_c)(x_i−m_c)^T; S_B=Σ_cn_c(m_c−m)(m_c−m)^T; S_Bv=λS_Wv,"Đề B6.4; tài liệu [1],[2]",src.features.FisherLDA
+(3.7),LDA hai lớp,w∝(S_W+εI)^−1(m_1−m_0); chuẩn hóa ||w||=1; z=x^T w,Đề B2.2/B7.3,src.features.FisherLDA; src.hand_calc.hand_reference
+(6.1),Chỉ số,Precision=TP/(TP+FP); Recall=TP/(TP+FN); F1=2TP/(2TP+FP+FN); AP=Σ_k(R_k−R_{k−1})P_k,"MLP-2:44,61; đề R1",src.evaluate.ranking_metrics
+(6.2),Chi phí Đề 1,"Cost(τ)=Σ_{i:y_i=1,score_i<τ}Amount_i+c·#{score_i≥τ}; c∈{2,5,10}",Đề R2; MLP-2:48 chỉ là ví dụ ý tưởng,src.evaluate.cost_curve; threshold_metrics
+(6.3),Hiệu chỉnh lấy mẫu dưới,p=βp_s/(βp_s−p_s+1); β=n_normal_retained/n_normal_original,Đề R3; bài [4],src.evaluate.correct_undersampling
+(6.4),Brier,BS=(1/n)Σ_i(p_i−y_i)²; càng nhỏ càng tốt; đọc cùng reliability diagram,Đề R3,src.experiments.imbalance_experiment; final_evaluation
+(6.5),PCA bất thường,T²=Σ_{j=1}^k z_j²/λ_j; SPE=||x−x_hat||²; PCA/scaler chỉ fit normal train,Đề R4,src.features.PCA.anomaly_scores
+(6.6),Bootstrap ghép cặp,"ΔAP_b=AP_MLP(I_b)−AP_LR(I_b); CI95%=[quantile_0.025,quantile_0.975] của 1000 mẫu lặp",Đề B9.1/RQ2,src.evaluate.bootstrap_ap
+(4.1),Số lỗi và loss perceptron,"J_01=Σ1[yg≤0]; J_P=Σmax(0,−yg); tại w=b=0: J_01=n nhưng J_P=0",PLA-1:40-46,reporting.slide_review.add_evidence
+(4.2),Cận hội tụ có điều kiện,"Nếu tồn tại ||w*||=1 với γ=min_i y_i w*^T x_tilde_i>0 và R=max_i||x_tilde_i||, số cập nhật K≤(R/γ)²",PLA-2:18-20,src.perceptron.Perceptron.fit (giả thiết giải thích trong báo cáo)
+(5.1),Phương sai khởi tạo,"Xavier: W~N(0,2/(fan_in+fan_out)); He: W~N(0,2/fan_in); bias=0",MLP-1:43-47,src.mlp.MLP.initialize
+(5.2),Số tham số MLP,P=Σ_l(d_(l−1)+1)d_l; tổng trọng số và bias trên các tầng,"MLP-1:41,58",reporting.diagnostics.additional_result_figures

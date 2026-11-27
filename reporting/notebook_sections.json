@@ -1,0 +1,242 @@
+[
+  {
+    "cell_type": "markdown",
+    "source": "# Phát hiện giao dịch gian lận thẻ tín dụng — Nhóm 06\n\n**Đề 1 theo PDF · G=06 · SEED=2032 · CPU.**\n\nNotebook để xem trực tiếp **biểu đồ, bảng số liệu, công thức, các lần thử chưa đạt và cách sửa lỗi**.\nCác hình được nhúng từ kết quả chạy thật. Mã lõi dùng chung với `src/`, không có bản thuật toán khác trong notebook.\n\nMở bằng **VS Code → Select Kernel → Python 3.12 → Run All**. Cài môi trường nếu thiếu:\n\n```powershell\npython -m pip install -r requirements-notebook.txt\n```\n\nMặc định notebook đọc kết quả đã có. Ô chạy lại pipeline và ô thử nghiệm thêm được tắt để tránh vô tình huấn luyện lại khi bạn chỉ muốn xem hình.\nPhần tự tính tay, nhận xét, trích dẫn đã đọc và khai báo AI cần được nhóm tự hoàn thiện theo mục 7 của đề.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "from pathlib import Path\nimport sys, json, subprocess\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom IPython.display import display, Image, Markdown, JSON\n\ncandidates = [Path.cwd(), *Path.cwd().parents]\nROOT = next((p for p in candidates if (p / 'run_all.py').exists() and (p / 'src').is_dir()), None)\nif ROOT is None:\n    raise RuntimeError('Open the notebook from the HMNC project folder.')\nif str(ROOT) not in sys.path:\n    sys.path.insert(0, str(ROOT))\nGROUP, SEED = 6, 2032\nRESULT = ROOT / 'results' / 'N06'\npd.set_option('display.max_columns', 20)\npd.set_option('display.precision', 6)\n\ndef show_table(name, rows=12):\n    path = RESULT / 'tables' / (name + '.csv')\n    if not path.exists():\n        display(Markdown('**Chưa có bảng:** `' + name + '`. Chạy pipeline trước.'))\n        return None\n    frame = pd.read_csv(path, float_precision='round_trip')\n    display(frame.head(rows))\n    if len(frame) > rows:\n        print(f'Showing {rows}/{len(frame)} rows. Full CSV: {path}')\n    return frame\n\ndef show_figure(name):\n    path = RESULT / 'figures' / (name + '.png')\n    if path.exists():\n        display(Image(filename=str(path)))\n    else:\n        display(Markdown('**Chưa có hình:** `' + name + '`. Chạy pipeline trước.'))\n\ndef show_json(name):\n    path = RESULT / (name + '.json')\n    if path.exists():\n        value = json.loads(path.read_text(encoding='utf-8'))\n        display(JSON(value, expanded=False))\n        return value\n    display(Markdown('**Chưa có kết quả:** `' + name + '`'))\n\nprint('Project:', ROOT)\nprint('Group:', GROUP, 'Seed:', SEED)\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### Phạm vi theo nội dung đã học\n\nPhần chính bám bốn chương trong `Slide/`: tối ưu GD, PLA/Pocket, MLP/BP và đặc trưng. Các phần PCA/LDA, kiểm tra LP, hiệu chỉnh xác suất và bootstrap được ghi rõ là **yêu cầu trong PDF**, không gọi là nội dung đã có trong bộ slide được cung cấp. Không bổ sung họ mô hình hoặc phương pháp mở rộng ngoài hai nguồn này."
+  },
+  {
+    "cell_type": "code",
+    "source": "scope = ROOT / 'docs' / 'pham_vi_noi_dung.csv'\nif scope.exists():\n    display(pd.read_csv(scope))\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 0. Chạy lại toàn bộ — tùy chọn\n\nNếu chỉ xem hình đã nhúng, để `RUN_PIPELINE=False`. Một lần chạy đầy đủ sinh kết quả B1–B10, R1–R4, tài liệu và kiểm tra số học. Khi đã có kết quả test, chương trình chỉ tái lập cấu hình đã khóa; không chọn lại mô hình theo test."
+  },
+  {
+    "cell_type": "code",
+    "source": "RUN_PIPELINE = False\nif RUN_PIPELINE:\n    subprocess.run([sys.executable, str(ROOT / 'run_all.py'), '--group', str(GROUP)], cwd=ROOT, check=True)\nelse:\n    print('Read-only notebook view. Set RUN_PIPELINE=True only when an intentional full rerun is needed.')\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 1. Dữ liệu, kiểm tra trùng và chia theo thời gian — B1\n\nGốc 284.807 dòng / 492 gian lận. Sau khi loại dòng trùng, bảng dưới mới là số lượng thực sự dùng. Fit scaler, PCA, LDA và chọn biến **chỉ trên train**; không shuffle trước khi chia 60/20/20."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_json('data_audit')\nshow_table('Bang_1_1_split_counts')\nshow_figure('Hinh_1_5_pipeline')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 1.1. Bốn hình EDA bắt buộc\n\nMỗi hình cần ít nhất một nhận xét định lượng. Amount dùng đơn vị tiền của bộ dữ liệu; Time là thời gian tương đối. Không suy ra mốc nửa đêm thực tế khi nguồn không cung cấp."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_1_1_labels')\nshow_figure('Hinh_1_2_amount')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_1_3_time_density')\nshow_figure('Hinh_1_4_correlation')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_1_2_data_dictionary', rows=31)\nshow_table('Bang_1_3_train_descriptive')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 2. Công thức logistic và suy dẫn — B2/B3\n\n$$p_i=\\sigma(x_i^Tw+b),\\qquad \\sigma(z)=\\frac{1}{1+e^{-z}}.$$\n$$J=-\\frac1n\\sum_i a_i[y_i\\ln p_i+(1-y_i)\\ln(1-p_i)]+\\frac\\lambda2\\|w\\|^2,\\qquad a_i=\\frac{n}{2n_{y_i}}.$$\n$$\\frac{\\partial\\ell_i}{\\partial z_i}=a_i(p_i-y_i),\\quad\n\\nabla_w J=\\frac{X^T[a\\odot(p-y)]}{n}+\\lambda w,\\quad\n\\frac{\\partial J}{\\partial b}=\\frac1n\\sum_i a_i(p_i-y_i).$$\n\nBias không chịu L2. Công thức tính tay B7.1 dùng **BCE không trọng số, không L2**, khác cấu hình mô hình chính.\nNguồn: GD-TH tr. 40–43; MLP-2 tr. 10–11; yêu cầu đề B3.\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 2.1. Batch GD, SGD, mini-batch và momentum\n\nSo sánh cùng khởi tạo và eta. Riêng GD và momentum trong hình dùng cùng gradient toàn lô để tách ảnh hưởng momentum. Ghi số cập nhật, thời gian và mức loss đích."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_4_1_optimizer_summary', rows=12)\nshow_figure('Hinh_4_1_optimizers')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 2.2. Các lần thử chưa đạt: eta và không chuẩn hóa\n\nKhông xóa cấu hình có loss lớn hoặc dao động. Trình bày **triệu chứng → dữ liệu/đồ thị → nguyên nhân → thay đổi → kết quả**. Không khẳng định phân kỳ nếu chỉ có bằng chứng loss dao động trong số epoch hữu hạn."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_4_2_learning_rates')\nshow_table('Bang_4_7_failed_trial_log', rows=12)\nshow_table('Bang_4_6_curvature')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_json('logistic_gradient_check')\nshow_json('logistic_library_comparison')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 2.3. Bổ sung từ GD-TH tr.28–34: tốc độ, nhiễu và quỹ đạo\n\nBảng ghi cả epoch, cập nhật, thời gian và loss. Std của Δloss giữa các epoch là độ gồ ghề quan sát, không phải phương sai gradient. Hình quỹ đạo dùng đúng hàm minh họa f=0,1x²+2y² trong bài giảng, không phải một kết quả ULB."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_4_8_speed_noise')\nshow_table('Bang_4_9_momentum_math')\nshow_figure('Hinh_4_5_momentum_contours')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 3. PLA, Pocket, khả tách và lỗi theo epoch — B4\n\n$$g_i=\\tilde w^T\\tilde x_i,\\qquad y_i g_i\\le0\\Rightarrow\\tilde w\\leftarrow\\tilde w+\\eta y_i\\tilde x_i.$$\n\nNhãn +1 là gian lận, −1 là hợp lệ; khởi tạo bằng 0; g=0 cũng là sai. Pocket kiểm tra sau mỗi cập nhật theo **PLA-2 tr. 25**. Năm seed dẫn xuất cùng mã nhóm, giữ mọi lần chạy để tính trung bình ± độ lệch chuẩn. LP hết thời gian không phải bằng chứng không khả tách.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_json('linear_separability')\nshow_json('pla_eta_invariance')\nshow_table('Bang_4_4_pla_mean_std')\nshow_figure('Hinh_4_3_pla_pocket')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_4_4_decision_regions')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 3.1. Quy ước và trường hợp biên dễ bị bỏ sót\n\nPLA-1 tr.20 có ví dụ dùng **+1=hợp lệ**, còn PDF chuyên đề quy định **+1=gian lận**. Slide tr.18 đặt bias đầu vector; mã đặt cuối: $\\tilde x=(x,1),\\tilde w=(w,b)$. Phải đổi đồng thời hai vector.\n\n$$J_{01}=\\sum_i\\mathbb{1}[y_ig_i\\le0],\\qquad J_P=\\sum_i\\max(0,-y_ig_i).$$\n\nTại $w=b=0$, $J_P=0$ nhưng mọi mẫu đều ở biên và bị tính là sai. Cận Novikoff $K\\le(R/\\gamma)^2$ chỉ dùng khi tồn tại lề dương trên mọi mẫu; không áp cho toàn train đã được LP kết luận không khả tách. Nguồn: PLA-1 tr.40–46; PLA-2 tr.18–20,28.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_4_10_perceptron_zero_boundary')\nshow_table('Bang_4_11_pla_three_eta')\nshow_table('Bang_4_3_pla_repeats', rows=10)"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 4. Đặc trưng, Fisher, PCA và LDA — B6\n\n$$F_j=\\frac{(\\mu_{1j}-\\mu_{0j})^2}{\\sigma_{1j}^2+\\sigma_{0j}^2}.$$\n\nFisher dùng phương sai chia n theo ghi chú FT tr. 18. PCA dùng covariance chia n−1 theo đề.\nSáu biến mới: log1p(Amount), sin/cos chu kỳ ngày, cờ ban đêm theo giả định, Mahalanobis tới normal train và mật độ giao dịch 5 phút trước. ULB không có CustomerID nên không xây RFM riêng từng khách như ví dụ slide.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_3_2_fisher_ranking', rows=15)\nshow_figure('Hinh_3_2_fisher_ranking')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_3_3_new_features', rows=6)\nshow_figure('Hinh_3_3_amount_before_after')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### Sáu tiêu chí đặc trưng tốt — FT tr.11\n\nPhân biệt; bất biến; ổn định; không dư thừa; có sẵn lúc dự đoán; chi phí/khả năng giải thích. Fisher thấp không tự động làm Amount vô ích vì Amount còn dùng cho chi phí. Pearson cao không đủ để tự động bỏ một biến."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_3_10_feature_quality', rows=6)\nshow_table('Bang_3_11_new_features_report', rows=6)"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 4.1. Giảm chiều và so sánh cùng mô hình\n\n$$C=\\frac{(X-\\bar X)^T(X-\\bar X)}{n-1},\\quad Cv_j=\\lambda_jv_j,\\quad Z=(X-\\bar X)V_k.$$\n$$S_Bv=\\lambda S_Wv,\\qquad w_{LDA}\\propto(S_W+\\epsilon I)^{-1}(m_1-m_0).$$\n\nSo sánh gốc, gốc+mới, PCA, sau chọn biến và LDA trên cùng logistic/MLP, có CI. Không mặc định PCA có ích khi V1–V28 đã là thành phần chính.\nBộ slide FT hiện chỉ có 4.1–4.3; PCA/LDA vẫn bắt buộc theo đề.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_3_1_pca_variance')\nshow_table('Bang_3_4_pca_loadings', rows=12)\nshow_json('feature_checks')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_3_7_feature_model_comparison', rows=10)\nshow_table('Bang_3_8_feature_AP_confidence', rows=10)\nshow_table('Bang_3_6_selected_features', rows=36)"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 5. MLP, BP1–BP4 và đối chứng — B5\n\n**Khác quy ước lưu ma trận:** $W_{code}=W_{slide}^T$. Mỗi mẫu là một hàng.\n$$Z^{(l)}=A^{(l-1)}W_{code}^{(l)}+b^{(l)}.$$\n$$\\Delta^{(L)}=a\\odot(P-Y)/m,$$\n$$\\Delta^{(l-1)}=(\\Delta^{(l)}W_{code}^{(l)T})\\odot\\phi'(Z^{(l-1)}),$$\n$$\\nabla_WJ=A^{(l-1)T}\\Delta^{(l)}+\\lambda W,\\qquad \\nabla_bJ=\\sum_{rows}\\Delta^{(l)}.$$\n\nNguồn: MLP-1 tr. 27–29; MLP-2 tr. 13–17,35. Dùng class weights và batch phân tầng nhưng không vô tình lấy mẫu trên thêm.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_5_5_network_architecture')\nshow_table('Bang_5_9_weight_shapes')\nshow_figure('Hinh_2_1_activation_derivatives')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "Theo MLP-1 tr.41,43–47,58:\n\n$$P=\\sum_l(d_{l-1}+1)d_l,\\quad \\mathrm{Var}(W_{Xavier})=\\frac{2}{fan_{in}+fan_{out}},\\quad\\mathrm{Var}(W_{He})=\\frac{2}{fan_{in}}.$$\n\nBias bằng 0; các trọng số ngẫu nhiên phá đối xứng. Slide MLP-2 tr.34 giữ validation loss thấp nhất; bài làm giữ **AP validation tốt nhất**, patience=7, phù hợp chỉ số chính của PDF. Test không chọn epoch.\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 5.1. Giữ cả các cấu hình không tốt\n\nBảng có ba kiến trúc, sigmoid/ReLU, 0/hằng số/Xavier/He, SGD/momentum, có/không L2 và early stopping. Một cấu hình kém vẫn là kết quả cần phân tích, không phải số liệu phải giấu."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_5_8_successful_and_unsuccessful_trials', rows=12)\nshow_figure('Hinh_5_1_mlp_ablation')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### 5.2. Lỗi BP2 chủ động tạo và kết quả sửa\n\nTheo **MLP-2 tr. 40(a)**, cố ý bỏ $\\phi'$ trong BP2 để kiểm tra khả năng phát hiện lỗi.\nĐây là **thí nghiệm tạo lỗi có kiểm soát**, không phải lịch sử lỗi giả của sinh viên.\n\n$$g_{num,k}=\\frac{J(\\theta+\\epsilon e_k)-J(\\theta-\\epsilon e_k)}{2\\epsilon},\\qquad\nerr=\\frac{\\|g_{num}-g\\|}{\\|g_{num}\\|+\\|g\\|}\\le10^{-6}.$$\n\nMã sai nằm riêng trong `reporting/diagnostics.py`, không dùng huấn luyện mô hình cuối. ReLU phải được kiểm tra tại điểm khả vi.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_5_2_gradient_checks', rows=30)\nshow_table('Bang_5_6_BP2_error_before_after', rows=18)\nshow_figure('Hinh_5_3_BP2_before_after')"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_5_4_vanishing_gradient')\nshow_figure('Hinh_5_2_learning_curves')\nshow_table('Bang_5_3_library_comparison')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 6. R1 — Kết quả cuối và ngân sách cảnh báo\n\nTest chỉ đánh giá cấu hình đã khóa. AP là chỉ số chính; đối chiếu thêm ROC-AUC và Precision/Recall khi chỉ cảnh báo 0,1%;0,5%;1%. Có hình dễ đọc cho họ mô hình chính và hình đầy đủ mọi mô hình."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_6_8_PR_ROC_main')\nshow_table('Bang_6_5_test_all_models', rows=30)"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_6_4_PR_ROC')\nshow_table('Bang_6_6_test_AP_confidence', rows=30)\nshow_json('paired_bootstrap_AP_difference')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 7. R2 — Chi phí, ngưỡng và đánh đổi FP/FN\n\n$$Cost(\\tau)=\\sum_{i:y_i=1,s_i<\\tau}Amount_i+c\\#\\{i:s_i\\ge\\tau\\},\\quad c\\in\\{2,5,10\\}.$$\n\nPhí cảnh báo tính cho **cả TP và FP**. Chọn ngưỡng tối thiểu cost và tối đa F1 trên validation; không tìm ngưỡng tối ưu trên test. Không thay bằng $10FN+FP$ của ví dụ tín dụng trong slide.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_6_3_cost_threshold')\nshow_table('Bang_6_7_test_cost_policies', rows=18)"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 8. R3 — Lấy mẫu, hiệu chỉnh và xác suất đáng tin\n\n$$p=\\frac{\\beta p_s}{\\beta p_s-p_s+1},\\qquad BS=\\frac1n\\sum_i(p_i-y_i)^2.$$\n\nSo sánh class weights, undersampling và random oversampling trên cùng logistic. Validation/test không được lấy mẫu lại. Phép hiệu chỉnh đơn điệu có thể giữ AP nhưng đổi Brier/reliability; kết luận phải theo số liệu.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_6_1_R3_validation')\nshow_table('Bang_6_9_test_calibration')\nshow_figure('Hinh_6_6_test_reliability')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 9. R4 — PCA normal-only và thiếu nhãn\n\n$$T^2=\\sum_{j=1}^{k}\\frac{z_j^2}{\\lambda_j},\\qquad SPE=\\|x-\\hat x\\|^2.$$\n\nPCA/scaler chỉ fit giao dịch hợp lệ của train. k và ngưỡng chọn bằng validation.\nĐường AP dùng 10%,25%,50%,100% positive labels, mỗi mức ≥5 seed; các positive chưa chọn **bị loại khỏi train**, không đổi nhãn thành normal.\n"
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_6_2_R4_pca_validation', rows=12)\nshow_table('Bang_6_8_test_label_budget', rows=20)\nshow_figure('Hinh_6_5_labels_test')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 10. Lỗi dự đoán thật và nhật ký sửa lỗi\n\nÍt nhất 10 FP/FN được lấy theo quy tắc định trước. Phân nhóm bằng bằng chứng như khoảng cách tới normal train, Amount, score và ngưỡng; không suy nhân quả từ các V đã ẩn danh. Nhật ký phân biệt lỗi phát triển thật, cấu hình kém và lỗi được cố ý tạo."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_figure('Hinh_6_7_confusion_matrix')\nshow_table('Bang_6_10_error_audit', rows=10)\nshow_json('development_issue_log')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 11. Tính tay — B7\n\nDùng đúng sáu mẫu theo SEED, hai biến Fisher cao nhất, z-score theo train. Ba phần logistic+PLA, MLP 2–2–1, PCA+LDA phải được nhóm tự tính. Tệp JSON dưới là **tham chiếu tính bằng máy**, không được tự nhận là tính tay."
+  },
+  {
+    "cell_type": "code",
+    "source": "show_table('Bang_A_1_six_samples', rows=6)\nshow_table('Bang_A_2_pla_updates', rows=6)\nshow_json('Phu_luc_A_computed_reference')"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 12. Bảng kiểm trước khi đưa vào báo cáo\n\nMở cả `docs/DANH_MUC_BAO_CAO_N06.xlsx`: ghi chú nguồn slide, các bảng/hình bắt buộc, công thức, vị trí báo cáo và tệp bằng chứng. Phụ lục D truy vết tới hàm mã và SHA-256. Điền nhận xét định lượng, nguồn đã đọc, danh tính và chữ ký thật."
+  },
+  {
+    "cell_type": "code",
+    "source": "catalog = ROOT / 'docs' / 'danh_muc_bao_cao.csv'\nif catalog.exists():\n    display(pd.read_csv(catalog))\nshow_json('run_manifest')\nshow_json('research_answers')\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "### Rà soát lại nguồn slide\n\nSheet `Ra_soat_lai_slide` ghi mục nào vừa được bổ sung, mục đã có và bài tập riêng không áp dụng vào bộ ULB. Có bản quét từng trang để kiểm tra lại nguồn; đối chiếu chuyên đề theo PDF, không coi mọi bài tập dữ liệu điện là yêu cầu của báo cáo gian lận."
+  },
+  {
+    "cell_type": "code",
+    "source": "review_path = ROOT / 'docs' / 'ra_soat_lai_slide.csv'\nif review_path.exists():\n    display(pd.read_csv(review_path))\nshow_json('slide_review_notes')\n"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "## 13. Thực hành lại tốc độ học theo Chương 1 — tùy chọn\n\nÔ này tắt mặc định. Đổi eta theo bài thực hành GD để hiểu hình loss; dùng train, giữ nguyên kết quả chính thức. Không dùng test để chọn cấu hình."
+  },
+  {
+    "cell_type": "code",
+    "source": "RUN_EXTRA_TRIAL = False\nif RUN_EXTRA_TRIAL:\n    from src.common import Config, balanced_weights, stratified_subset\n    from src.data_prep import prepare_data, FEATURES\n    from src.features import ZScore\n    from src.optim_linear import LogisticGD\n    splits = prepare_data(ROOT / 'data' / 'creditcard.csv')\n    y = splits.train.Class.to_numpy()\n    cfg = Config(GROUP)\n    idx = stratified_subset(y, 20000, cfg.rng(9000))\n    scaler = ZScore().fit(splits.train[FEATURES])\n    X = scaler.transform(splits.train[FEATURES])[idx]\n    fig, ax = plt.subplots(figsize=(9, 4))\n    for eta in [0.001, 0.01, 0.1, 1.0]:\n        model = LogisticGD(optimizer='gd', learning_rate=eta, epochs=40, l2=1e-4, seed=SEED).fit(X, y[idx], balanced_weights(y[idx]))\n        ax.plot([r['updates'] for r in model.history_], [r['loss'] for r in model.history_], label=str(eta))\n    ax.set(xlabel='Parameter updates', ylabel='Weighted BCE + L2', title='Train-only exploratory learning rates')\n    ax.legend(title='eta')\n    plt.show()\nelse:\n    print('Extra trials disabled; official results unchanged.')\n"
+  }
+]

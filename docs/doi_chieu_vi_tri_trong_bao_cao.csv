@@ -1,0 +1,46 @@
+﻿planned_document_page,report_caption,source_file
+6,Hình 1.1. Quy trình học/chọn/khóa/đánh giá; biểu diễn lại theo FT trang 24–31.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_1_5_pipeline.png
+7,Bảng 1.1. Trích từ điển dữ liệu; CSV có đủ 31 biến,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_1_2_data_dictionary.csv
+8,Hình 1.2. Phân bố nhãn train; số liệu do src.experiments.eda sinh.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_1_1_labels.png
+9,Hình 1.3. Phân bố log1p(Amount) theo lớp; các giao dịch ở đuôi được giữ.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_1_2_amount.png
+10,Hình 1.4. Số giao dịch theo các khoảng một giờ tương đối trên train.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_1_3_time_density.png
+11,Hình 1.5. Ma trận Pearson trên train; thống kê được tính trước khi mở test.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_1_4_correlation.png
+12,Bảng 1.2. Quy mô và nhãn từng tập,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_1_1_split_counts.csv
+16,Hình 2.1. Hàm kích hoạt và đạo hàm; cần phân tích vùng bão hòa và điểm gãy.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_2_1_activation_derivatives.png
+18,Hình 3.1. Xếp hạng Fisher từ dữ liệu nhóm 06; tham khảo cách đọc ở FT trang 12.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_3_2_fisher_ranking.png
+19,Hình 3.2. Amount trước/sau log1p; nguồn mã và thống kê trong artifact_index.json.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_3_3_amount_before_after.png
+19,Bảng 3.1. Sáu biến và Fisher; công thức/ý nghĩa đầy đủ ở Phụ lục E.3,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_3_3_new_features.csv
+20,Hình 3.3. Phương sai giải thích và tích lũy trên augmented train.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_3_1_pca_variance.png
+21,Bảng 3.2. Trích loadings; CSV chứa toàn bộ biến,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_3_4_pca_loadings.csv
+22,Bảng 3.3. AP validation và CI95% theo biểu diễn,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_3_9_feature_comparison_CI.csv
+23,Hình 4.1. Loss theo số cập nhật; không đánh đồng epoch và update.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_4_1_optimizers.png
+23,Bảng 4.1. Tốc độ và độ gồ ghề của đường loss,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_4_8_speed_noise.csv
+24,Hình 4.2. Ảnh hưởng eta và chuẩn hóa; đọc trục log và giá trị bị cắt trên hình.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_4_2_learning_rates.png
+24,Bảng 4.2. Các lần thử tốc độ học,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_4_1_optimizer_summary.csv
+25,Bảng 4.3. Chẩn đoán độ cong tại khởi tạo,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_4_6_curvature.csv
+26,Hình 4.3. PLA cuối mỗi epoch và Pocket tốt nhất qua mọi cập nhật; trung bình các seed.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_4_3_pla_pocket.png
+27,Hình 4.4. Pocket và MLP: biên tuyến tính so với biên phi tuyến.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_4_4_decision_regions.png
+28,Hình 4.5. Quỹ đạo trên đường đồng mức và đường loss tương ứng; tính lại theo công thức slide.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_4_5_momentum_contours.png
+28,Bảng 4.4. Ảnh hưởng gamma trên hàm minh họa,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_4_9_momentum_math.csv
+29,Bảng 5.1. Toàn bộ cấu hình MLP đã thử trên mẫu con train,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_5_1_mlp_ablation.csv
+30,"Hình 5.1. Gradient check: bản đúng, bản thiếu đạo hàm kích hoạt, bản phục hồi.",C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_5_3_BP2_before_after.png
+31,Hình 5.2. Chuẩn gradient theo tầng tại khởi tạo của hai cấu hình mạng sâu.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_5_4_vanishing_gradient.png
+32,Hình 5.3. Learning curve của MLP được chọn trên full train.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_5_2_learning_curves.png
+33,Bảng 5.2. Đối chứng thư viện trên validation,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_5_3_library_comparison.csv
+34,Bảng 6.1. AP và ROC-AUC của mọi mô hình đã khóa,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_5_test_all_models.csv
+35,Hình 6.1. PR và ROC trên cùng tập test; chú ý số liệu AP thay vì accuracy.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_6_4_PR_ROC.png
+36,Hình 6.2. Đường chi phí trên validation theo ngưỡng và c; dùng để khóa ngưỡng.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_6_3_cost_threshold.png
+36,Bảng 6.2. Chi phí test tại ba chính sách đã khóa,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_11_cost_policy_compact.csv
+37,Hình 6.3. Reliability trên test; mọi phép học và hiệu chỉnh xác định trước từ train/validation.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_6_6_test_reliability.png
+38,Hình 6.4. AP test theo tỷ lệ nhãn dương; trung bình ± độ lệch chuẩn qua các seed.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_6_5_labels_test.png
+39,Hình 6.5. Ma trận nhầm lẫn MLP tại ngưỡng đã khóa; số đếm và tỷ lệ trong lớp.,C:\Users\The vinh\Downloads\HMNC2\results\N06\figures\Hinh_6_7_confusion_matrix.png
+39,Bảng 6.3. CI 95% các họ mô hình chính,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_6_test_AP_confidence.csv
+43,Bảng A.1. Sáu mẫu được quy định,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_A_1_six_samples.csv
+44,Bảng A.2. Tham chiếu từng bước PLA,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_A_2_pla_updates.csv
+51,Bảng D.1. Mười dự đoán sai thật,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_10_error_audit.csv
+52,Bảng D.2. Chỉ số theo ngân sách — 12 mô hình đầu,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_5_test_all_models.csv
+53,Bảng D.3. Chỉ số theo ngân sách — các mô hình còn lại,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_5_test_all_models.csv
+54,Bảng D.4. AP và CI95% trên test,C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_6_6_test_AP_confidence.csv
+55,"Bảng E.1. Toàn bộ gradient-check, không chỉ sai số gộp",C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_5_2_gradient_checks.csv
+56,"Bảng E.2. Mọi lần chạy, gồm cấu hình chưa đạt",C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_4_3_pla_repeats.csv
+57,"Bảng E.3. Đủ công thức, ý nghĩa và Fisher của sáu biến mới",C:\Users\The vinh\Downloads\HMNC2\results\N06\tables\Bang_3_11_new_features_report.csv

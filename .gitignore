@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv_verify/
+.cache/
+data/*
+!data/download_data.py
+!data/.gitkeep
+results/
+deliverables/
+*.zip

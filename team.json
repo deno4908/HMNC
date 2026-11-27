@@ -1,0 +1,12 @@
+{
+  "group": 6,
+  "seed": 2032,
+  "class": "[Nhóm điền lớp học phần]",
+  "instructor": "[Nhóm điền tên giảng viên]",
+  "members": [
+    {"name": "[SV1 — nhóm trưởng]", "student_id": "[Mã sinh viên]", "role": "Dữ liệu, EDA, đặc trưng, PCA/LDA", "contribution_percent": null},
+    {"name": "[SV2]", "student_id": "[Mã sinh viên]", "role": "Logistic, tối ưu, R2/R3", "contribution_percent": null},
+    {"name": "[SV3]", "student_id": "[Mã sinh viên]", "role": "PLA/Pocket, tính tay, bootstrap, tái lập", "contribution_percent": null},
+    {"name": "[SV4]", "student_id": "[Mã sinh viên]", "role": "MLP, R1, thiếu nhãn R4, phân tích lỗi", "contribution_percent": null}
+  ]
+}

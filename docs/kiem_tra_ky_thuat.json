@@ -1,0 +1,175 @@
+{
+  "implementation_checks_passed": true,
+  "checks": [
+    {
+      "check": "B1 original data and duplicate counts",
+      "passed": true,
+      "evidence": "data_audit.json; independently prepared source CSV"
+    },
+    {
+      "check": "B1 chronological split and no duplicate overlap",
+      "passed": true,
+      "evidence": "prepare_data checks full-record hash overlap and time order"
+    },
+    {
+      "check": "B10 frozen source/data/model integrity",
+      "passed": true,
+      "evidence": "freeze_manifest.json; recomputed hashes"
+    },
+    {
+      "check": "B1 group and seed",
+      "passed": true,
+      "evidence": "freeze_manifest.json"
+    },
+    {
+      "check": "B1 scaler fit only on train",
+      "passed": true,
+      "evidence": "recomputed train means against frozen scaler"
+    },
+    {
+      "check": "R4 normal-only PCA scaler",
+      "passed": true,
+      "evidence": "normal train means against frozen anomaly scaler"
+    },
+    {
+      "check": "B3 logistic finite differences",
+      "passed": true,
+      "evidence": "logistic_gradient_check.json"
+    },
+    {
+      "check": "B5 all MLP parameter checks on two architectures",
+      "passed": true,
+      "evidence": "Bang_5_2_gradient_checks.csv"
+    },
+    {
+      "check": "B6 PCA eigenvalue agreement",
+      "passed": true,
+      "evidence": "feature_checks.json"
+    },
+    {
+      "check": "B4 LP certificate",
+      "passed": true,
+      "evidence": "linear_separability.json, solver status and original constraint indices"
+    },
+    {
+      "check": "B4 eta invariance",
+      "passed": true,
+      "evidence": "pla_eta_invariance.json"
+    },
+    {
+      "check": "B4 at least five seeds",
+      "passed": true,
+      "evidence": "Bang_4_3_pla_repeats.csv"
+    },
+    {
+      "check": "B5 controlled architecture/initialisation/optimisation comparisons",
+      "passed": true,
+      "evidence": "Bang_5_1_mlp_ablation.csv"
+    },
+    {
+      "check": "B7 exact assigned six samples and top original Fisher features",
+      "passed": true,
+      "evidence": "independent default_rng draw and Fisher calculation"
+    },
+    {
+      "check": "B7 independent reference formulas",
+      "passed": true,
+      "evidence": "computed reference; does not certify student handwork"
+    },
+    {
+      "check": "R4 all four label levels with five repeats",
+      "passed": true,
+      "evidence": "Bang_6_3_R4_labels_validation.csv; exclusions in src.experiments.label_budget_experiment"
+    },
+    {
+      "check": "R3 train-only undersampling ratio",
+      "passed": true,
+      "evidence": "resampling_manifest.json"
+    },
+    {
+      "check": "R1 every test AP, alert budget and CSV round trip",
+      "passed": true,
+      "evidence": "independently recomputed AP from binary float64 predictions; all declared models"
+    },
+    {
+      "check": "R2 all 18 policies count TP+FP alert fees",
+      "passed": true,
+      "evidence": "independently recomputed costs at saved thresholds"
+    },
+    {
+      "check": "B9 all confidence intervals and paired comparison",
+      "passed": true,
+      "evidence": "all model CIs plus paired ΔAP"
+    },
+    {
+      "check": "B9 ten real errors with evidence",
+      "passed": true,
+      "evidence": "ten saved FP/FN; train-only Mahalanobis evidence"
+    },
+    {
+      "check": "B10 complete artifact hashes",
+      "passed": true,
+      "evidence": "92 registered artifacts, recomputed SHA-256"
+    },
+    {
+      "check": "B1-B10 R1-R4 evidence inventory",
+      "passed": true,
+      "evidence": "docs/DANH_MUC_BAO_CAO_N06.xlsx; requirement-to-file inventory"
+    },
+    {
+      "check": "B10 report body and appendix page limits",
+      "passed": true,
+      "evidence": "actual PDF: body=35, appendix=15, total=57"
+    },
+    {
+      "check": "Progress report and slide count",
+      "passed": true,
+      "evidence": "progress=3 pages; slides=14"
+    },
+    {
+      "check": "Slide review covers provided sources",
+      "passed": true,
+      "evidence": "430 page records, 7 independently hashed lecture PDFs"
+    },
+    {
+      "check": "Reviewed lecture additions rendered in report",
+      "passed": true,
+      "evidence": "DOCX paragraphs and table cells: optimizer variability, full MLP trials, formulas and three added appendices"
+    },
+    {
+      "check": "PLA three-eta lecture check",
+      "passed": true,
+      "evidence": "Same auxiliary train subset/order; exact recorded disagreement and floating-point scaling errors"
+    },
+    {
+      "check": "B10 A4 and body formatting",
+      "passed": true,
+      "evidence": "DOCX section and Normal style inspected"
+    },
+    {
+      "check": "Four research questions",
+      "passed": true,
+      "evidence": "research_answers.json, source measurements and rendered conclusion"
+    },
+    {
+      "check": "B10 one-command full CPU runtime",
+      "passed": true,
+      "evidence": "measured 503.30 seconds including document generation"
+    },
+    {
+      "check": "Notebook actual kernel execution and embedded charts",
+      "passed": true,
+      "evidence": "73 code cells; 27 embedded PNG charts"
+    },
+    {
+      "check": "Combined notebook uses ordinary Python and live Matplotlib",
+      "passed": true,
+      "evidence": "73 executed Python cells; 27 Matplotlib plots; no input image loader/encoded archive; verified with one notebook only"
+    }
+  ],
+  "human_review_required": [
+    "Names, class, instructor and contribution/signatures must be genuine",
+    "Independent hand calculations and authorship/AI disclosure required by assignment",
+    "Students must read and cite the stated references and write their interpretation"
+  ]
+}

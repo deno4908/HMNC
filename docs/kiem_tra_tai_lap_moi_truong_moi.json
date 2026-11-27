@@ -1,0 +1,184 @@
+{
+  "fresh_environment": "C:\\Users\\The vinh\\Downloads\\HMNC2\\.venv_verify",
+  "same_core_requirements": true,
+  "arrays": [
+    {
+      "array": "source_row",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Class",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Amount",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_original",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_original",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_augmented",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_augmented",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_pca",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_pca",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_selected",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_selected",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_lda",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_lda",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Logistic_sklearn",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "MLP_sklearn",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "PLA",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Pocket",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "R3_Weighted_BCE",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "R3_Undersampling",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "R3_Oversampling",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "R3_Undersampling_corrected",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "PCA_T2",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "PCA_SPE",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    },
+    {
+      "array": "Majority",
+      "same_shape": true,
+      "max_abs_difference": 0.0,
+      "exact": true
+    }
+  ],
+  "all_exact": true,
+  "run": {
+    "config": {
+      "group": 6,
+      "smoke": false,
+      "aux_size": 20000,
+      "epochs": 50,
+      "batch_size": 4096,
+      "patience": 7,
+      "repeats": 5,
+      "bootstrap": 1000,
+      "threads": 4,
+      "l2": 0.0001,
+      "seed": 2032
+    },
+    "stage": "all",
+    "seconds_excluding_download": 442.0710061,
+    "under_60_minutes": true,
+    "official": true,
+    "validation_seconds": 408.7993259999994,
+    "result_directory": "results\\N06_reproduction"
+  }
+}

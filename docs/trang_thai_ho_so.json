@@ -1,0 +1,41 @@
+{
+  "group": 6,
+  "seed": 2032,
+  "technical_implementation": "verified",
+  "submission_ready": false,
+  "technical_evidence": [
+    "docs/kiem_tra_ky_thuat.json",
+    "docs/kiem_tra_tai_lap_moi_truong_moi.json",
+    "deliverables/N06/document_build_manifest.json",
+    "deliverables/N06/notebook_build_manifest.json",
+    "deliverables/N06/b7_build_manifest.json",
+    "deliverables/N06/combined_notebook_manifest.json"
+  ],
+  "remaining_items": [
+    {
+      "requirement": "Bìa, Phụ lục B",
+      "status": "awaiting_user_information",
+      "needed": "Lớp, giảng viên, họ tên và MSSV của bốn thành viên; tỷ lệ đóng góp thực tế và chữ ký.",
+      "evidence": "team.json còn các giá trị giữ chỗ và contribution_percent=null."
+    },
+    {
+      "requirement": "B2, tài liệu tham khảo [1]–[4]",
+      "status": "student_verification_required",
+      "needed": "Nhóm đọc và xác nhận đúng chương, mục hoặc trang đã sử dụng; tự viết phần suy dẫn và phân tích.",
+      "evidence": "Bản DOCX hiện ghi rõ đây là bản làm việc; chưa có xác nhận đã đọc của nhóm."
+    },
+    {
+      "requirement": "B7, Phụ lục A",
+      "status": "independent_student_work_required",
+      "needed": "Ba phần tính tay độc lập của nhóm và đối chiếu với tham chiếu máy trong giới hạn sai khác của đề.",
+      "evidence": "?? c? b?n gi?i m?u DOCX/PDF 10 trang v? b?n g?n 4 trang, 43 ph?p ??i chi?u s? ??u ??t; t?i li?u c? AI h? tr?, nh?m c?n ki?m tra v? gi?i th?ch ???c."
+    },
+    {
+      "requirement": "Mục 7, Phụ lục C và bảo vệ",
+      "status": "student_verification_required",
+      "needed": "Thành viên kiểm tra, hiểu phần lõi, hoàn thiện khai báo AI và cam đoan; lịch sử đóng góp phải phản ánh công việc thực tế.",
+      "evidence": "Chưa có xác nhận hoặc chữ ký thành viên; không tạo thay các bằng chứng này."
+    }
+  ],
+  "next_authorized_action": "Điền thông tin khi người dùng cung cấp, cập nhật bản thảo từ bài làm và xác nhận thật của nhóm, dựng lại tài liệu rồi kiểm tra bố cục. Giữ nguyên mô hình và ngưỡng đã khóa."
+}
